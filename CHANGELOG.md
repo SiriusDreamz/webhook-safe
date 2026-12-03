@@ -9,6 +9,9 @@
 - Add `verifyLinearSignature` and `LinearSignatureOptions` with raw-byte
   verification, authenticated millisecond timestamp validation, and signing
   secret rotation. Add tests for verification and application idempotency.
+- Add `verifyDiscordSignature` and `DiscordSignatureOptions` for HTTP
+  interactions and webhook events, using Ed25519 and a signed timestamp
+  freshness window. No dependencies added.
 
 ### Documentation
 
