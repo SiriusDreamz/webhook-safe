@@ -24,6 +24,7 @@ For managed delivery, retries, and event inspection, see
   - [Express](#express)
   - [Next.js](#nextjs)
   - [Fastify](#fastify)
+  - [Hono](#hono)
 - [Providers](#providers)
   - [Generic HMAC](#generic-hmac)
   - [Stripe](#stripe)
@@ -57,7 +58,7 @@ For managed delivery, retries, and event inspection, see
 Install the package, read the body once as bytes, verify the signature, then pass
 the verified event to `handleWebhook`.
 
-Express, Next.js and Fastify are application frameworks. They are not runtime dependencies of
+Express, Next.js, Fastify and Hono are application frameworks. They are not runtime dependencies of
 `webhook-safe`. The samples below show how to obtain the raw body in each one.
 
 ### Install
@@ -261,6 +262,17 @@ processing produces a server error so the sender can retry. Adapt the header,
 verifier and response contract for your provider. Use a shared durable store
 instead of `MemoryStore` for multiple processes or restart-safe deduplication.
 Fastify is a development-only dependency in this repository for integration tests.
+
+### Hono
+
+The tested [Hono 4 receiver example](https://github.com/SiriusDreamz/webhook-safe/blob/master/examples/hono.ts)
+targets Node.js, checks `X-Signature` against raw request bytes, limits the
+body to 256 KiB, validates the JSON event after authentication, and uses
+`handleWebhook` for retry deduplication. Copy the example and replace its
+`../src/index.js` import with `webhook-safe`. Install Hono in your application;
+it is a development-only dependency in this repository. Do not run body-parsing
+middleware before the webhook handler. Use a shared durable store in production
+and adapt the signature header and acknowledgement contract for your provider.
 
 ## Providers
 

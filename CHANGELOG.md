@@ -9,6 +9,8 @@
 - Add a tested Fastify 5 integration example with an encapsulated raw-body
   parser, signature verification, bounded requests and retry deduplication.
   Fastify is used only for development tests; no new runtime dependency.
+- Add a tested Node.js Hono 4 integration example with bounded stream reading,
+  raw signature verification and retry deduplication. Hono is dev-only.
 
 ## 0.11.0 — 2026-12-03
 
