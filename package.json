@@ -1,6 +1,6 @@
 {
   "name": "webhook-safe",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Webhook signature verification and idempotent processing for Node.js and TypeScript; Stripe, GitHub, Shopify, Slack, Standard Webhooks, Paddle, Lemon Squeezy, Linear, Discord, Redis and PostgreSQL",
   "license": "MIT",
   "repository": {
@@ -64,6 +64,7 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
+    "fastify": "5.12.8",
     "pg": "^8.23.1",
     "redis": "^6.3.0",
     "tsup": "^8.0.0",
