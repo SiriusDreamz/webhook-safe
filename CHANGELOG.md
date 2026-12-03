@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-03
+
+### Added
+
+- Add `verifyLinearSignature` and `LinearSignatureOptions` with raw-byte
+  verification, authenticated millisecond timestamp validation, and signing
+  secret rotation. Add tests for verification and application idempotency.
+
+### Documentation
+
+- Document Clerk and Resend integration using the existing Standard Webhooks
+  verifier, with a tested shared receiver example and scoped message IDs.
+
 ## 0.10.1 — 2026-12-03
 
 ### Documentation
