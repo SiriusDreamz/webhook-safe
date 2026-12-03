@@ -23,3 +23,13 @@ the matching release tag/title and notes, and verify package/lock/tag consistenc
 Use a patch for documentation/metadata-only releases. This standing instruction
 covers release preparation; merging, tagging and npm publication still require
 owner authorization. Do not claim publication from a merged version bump alone.
+
+## Documentation architecture
+
+Maintain the complete library guides under `docs/` in the same PR as API,
+provider, framework, security or behavior changes. During the transition, keep
+matching README sections synchronized. The README must prominently link the
+complete GitHub docs. Do not remove full README reference content until the
+corresponding public website documentation is deployed and verified; keep the
+repository docs as an independent fallback. Library and hosted Cloud support
+must be distinguished, and version requirements must be explicit.
