@@ -14,6 +14,9 @@
 - Organize the complete library reference into linked provider, framework, API,
   and reliability guides in `docs/`, retaining the full README until the
   corresponding website documentation is live and verified.
+- After verifying the deployed website reference, streamline the npm README
+  with direct guide links and a GitHub fallback. Retain the quick start and
+  provider/framework headings; no runtime changes.
 
 ## 0.11.0 — 2026-12-03
 
