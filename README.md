@@ -11,7 +11,7 @@ Standard Webhooks, Paddle Billing, and Lemon Squeezy verification is available
 in version 0.10.0 and later. See the [changelog](CHANGELOG.md) for release details.
 
 Clerk and Resend use the same Svix-compatible verifier. Linear signature
-verification requires version 0.11.0 or later.
+verification and Discord HTTP signature verification require version 0.11.0 or later.
 
 For managed delivery, retries, and event inspection, see
 [Webhook Safe Cloud](https://www.webhook-safe.com). This package does not start that service.
@@ -33,6 +33,7 @@ For managed delivery, retries, and event inspection, see
   - [Clerk](#clerk)
   - [Resend](#resend)
   - [Linear](#linear)
+  - [Discord](#discord)
   - [Paddle Billing](#paddle-billing)
   - [Lemon Squeezy](#lemon-squeezy)
 - [Idempotency](#idempotency)
@@ -574,6 +575,36 @@ does not validate the rest of the event schema. Delivery headers outside the
 signed body are not authenticated; use an application operation key derived
 from validated event data for idempotent side effects, not a bare entity ID.
 
+### Discord
+
+This example requires version 0.11.0 or later. Discord HTTP interactions and
+[webhook events](https://docs.discord.com/developers/events/webhook-events)
+use Ed25519 signatures, not a shared HMAC secret. Set the application public
+key from the Discord Developer Portal in your server configuration. Pass the
+original `X-Signature-Ed25519` and `X-Signature-Timestamp` values and raw body.
+
+```ts
+import { verifyDiscordSignature } from "webhook-safe";
+
+declare const body: Buffer;
+declare const headers: Headers;
+verifyDiscordSignature(body, headers.get("x-signature-ed25519") ?? "", {
+  publicKey: process.env.DISCORD_PUBLIC_KEY!,
+  timestamp: headers.get("x-signature-timestamp") ?? "",
+});
+```
+
+The verifier requires a 32-byte hex public key and 64-byte hex signature.
+It also checks an integer Unix-second timestamp against a configurable
+freshness window (default 300 seconds, a library policy). `now` is milliseconds.
+Reject invalid signatures with HTTP 401 before parsing. After verification,
+validate the relevant payload: interaction PING (`type: 1`) requires a PONG
+response (`type: 1`); Webhook Events PING (`type: 0`) requires HTTP 204 with no
+body. These are separate endpoint protocols. For interactions, use the
+authenticated interaction ID, scoped to the application, as an idempotency
+key. This helper does not dispatch events or generate Discord responses.
+See [Discord interactions](https://docs.discord.com/developers/interactions/overview).
+
 ### Paddle Billing
 
 [Paddle Billing](https://developer.paddle.com/webhooks/about/signature-verification)
@@ -902,6 +933,7 @@ sections linked from [Contents](#contents).
 ```ts
 import type {
   CloudSignatureOptions,
+  DiscordSignatureOptions,
   GitHubSignatureOptions,
   GitHubWebhookEvent,
   LemonSqueezySignatureOptions,
@@ -1007,6 +1039,12 @@ declare function verifyLinearSignature(
   options: LinearSignatureOptions,
 ): void;
 
+declare function verifyDiscordSignature(
+  payload: string | Buffer,
+  signatureHeader: string,
+  options: DiscordSignatureOptions,
+): void;
+
 declare function verifyCloudSignature(
   payload: string | Buffer,
   signatureHeader: string,
@@ -1076,7 +1114,8 @@ and encoding them again can change the signed content. Parsers verify before
 they decode JSON. They do not validate provider-specific fields beyond the
 envelopes described above.
 
-Digest comparison uses `crypto.timingSafeEqual` after a length check. A short or
+HMAC digest comparison uses `crypto.timingSafeEqual` after a length check. Discord
+uses Node.js Ed25519 verification instead. A short or
 malformed header is rejected before that call. Every configured secret and every
 well-formed candidate signature is compared. The boolean result does not reveal
 which one matched.
