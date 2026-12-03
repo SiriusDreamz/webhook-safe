@@ -76,3 +76,6 @@ export type { PaddleSignatureOptions } from "./paddle.js";
 
 export { verifyLemonSqueezySignature } from "./lemonsqueezy.js";
 export type { LemonSqueezySignatureOptions } from "./lemonsqueezy.js";
+
+export { verifyLinearSignature } from "./linear.js";
+export type { LinearSignatureOptions } from "./linear.js";

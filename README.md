@@ -10,6 +10,9 @@ Pass the original request bytes to every verifier.
 Standard Webhooks, Paddle Billing, and Lemon Squeezy verification is available
 in version 0.10.0 and later. See the [changelog](CHANGELOG.md) for release details.
 
+Clerk and Resend use the same Svix-compatible verifier. Linear signature
+verification requires version 0.11.0 or later.
+
 For managed delivery, retries, and event inspection, see
 [Webhook Safe Cloud](https://www.webhook-safe.com). This package does not start that service.
 
@@ -27,6 +30,9 @@ For managed delivery, retries, and event inspection, see
   - [Shopify](#shopify)
   - [Slack Events API](#slack-events-api)
   - [Standard Webhooks](#standard-webhooks)
+  - [Clerk](#clerk)
+  - [Resend](#resend)
+  - [Linear](#linear)
   - [Paddle Billing](#paddle-billing)
   - [Lemon Squeezy](#lemon-squeezy)
 - [Idempotency](#idempotency)
@@ -511,6 +517,63 @@ non-canonical secrets and does not enforce that range.
 The specification keeps `webhook-id` stable across retries. Use it as the
 idempotency key. There is no separate package to install.
 
+### Clerk
+
+[Clerk webhooks](https://clerk.com/docs/guides/development/webhooks/overview)
+use Svix signing headers. With webhook-safe 0.10.0 or later, pass the original
+body and the `svix-id`, `svix-timestamp`, and `svix-signature` headers to
+`verifyStandardWebhookSignature`, using your Clerk webhook signing secret.
+Unlike a user ID, the authenticated message ID identifies a particular message.
+Use a provider- and endpoint-scoped message ID to deduplicate delivery retries.
+See [the shared receiver example](examples/svix-providers.ts).
+
+### Resend
+
+[Resend webhooks](https://resend.com/docs/webhooks/verify-webhooks-requests)
+also use Svix signing headers. The same Standard Webhooks verifier works with
+your Resend webhook signing secret (not your Resend API key). For example:
+
+```ts
+import { verifyStandardWebhookSignature } from "webhook-safe";
+
+declare const body: Buffer;
+declare const headers: Headers;
+verifyStandardWebhookSignature(body, headers.get("svix-signature") ?? "", {
+  secret: process.env.RESEND_WEBHOOK_SECRET!,
+  id: headers.get("svix-id") ?? "",
+  timestamp: headers.get("svix-timestamp") ?? "",
+});
+```
+
+Use the authenticated message ID, scoped to the endpoint, for retry
+deduplication; multiple events can refer to the same email. Validate the
+verified JSON before acting on it. See [the shared receiver example](examples/svix-providers.ts).
+
+### Linear
+
+This example requires version 0.11.0 or later.
+[Linear](https://linear.app/developers/webhooks) signs the exact raw request
+body and includes an authenticated `webhookTimestamp` in milliseconds in its
+JSON payload. The verifier checks the signature before decoding JSON, then
+checks that timestamp against a default 60-second window in either direction.
+
+```ts
+import { verifyLinearSignature } from "webhook-safe";
+
+declare const body: Buffer;
+declare const headers: Headers;
+verifyLinearSignature(body, headers.get("linear-signature") ?? "", {
+  secret: process.env.LINEAR_WEBHOOK_SECRET!,
+});
+```
+
+`LinearSignatureOptions` accepts `secret`, `previousSecrets`, `now` (in
+milliseconds) and `toleranceSeconds`. Invalid requests throw
+`WebhookSignatureError`; invalid configuration throws `Error`. The helper
+does not validate the rest of the event schema. Delivery headers outside the
+signed body are not authenticated; use an application operation key derived
+from validated event data for idempotent side effects, not a bare entity ID.
+
 ### Paddle Billing
 
 [Paddle Billing](https://developer.paddle.com/webhooks/about/signature-verification)
@@ -842,6 +905,7 @@ import type {
   GitHubSignatureOptions,
   GitHubWebhookEvent,
   LemonSqueezySignatureOptions,
+  LinearSignatureOptions,
   PaddleSignatureOptions,
   ParseGitHubWebhookOptions,
   ParseShopifyWebhookOptions,
@@ -935,6 +999,12 @@ declare function verifyLemonSqueezySignature(
   payload: string | Buffer,
   signatureHeader: string,
   options: LemonSqueezySignatureOptions,
+): void;
+
+declare function verifyLinearSignature(
+  payload: string | Buffer,
+  signatureHeader: string,
+  options: LinearSignatureOptions,
 ): void;
 
 declare function verifyCloudSignature(
