@@ -79,3 +79,6 @@ export type { LemonSqueezySignatureOptions } from "./lemonsqueezy.js";
 
 export { verifyLinearSignature } from "./linear.js";
 export type { LinearSignatureOptions } from "./linear.js";
+
+export { verifyDiscordSignature } from "./discord.js";
+export type { DiscordSignatureOptions } from "./discord.js";
