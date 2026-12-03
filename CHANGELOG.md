@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.11.1 — 2026-12-03
+
+### Documentation
+
+- Add a tested Fastify 5 integration example with an encapsulated raw-body
+  parser, signature verification, bounded requests and retry deduplication.
+  Fastify is used only for development tests; no new runtime dependency.
+
 ## 0.11.0 — 2026-12-03
 
 ### Added
