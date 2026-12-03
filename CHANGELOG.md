@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.10.1 — 2026-12-03
+
+### Documentation
+
+- Correct release-status wording for the Standard Webhooks, Paddle Billing,
+  Lemon Squeezy and Cloud signature verifiers. No runtime changes.
+
 ## 0.10.0 — 2026-11-24
 
 ### Added
@@ -26,9 +33,8 @@
 - Reorganize the README into a quick start, one section per provider, and a
   shorter API reference. No runtime change.
 
-Release preparation only: requires an owner-approved v0.10.0 tag and publication.
-Published 0.9.0 does not export these verifiers. Stripe, GitHub, Shopify, Slack
-and generic HMAC verification are unchanged.
+Published on 2026-12-03. Stripe, GitHub, Shopify, Slack and generic HMAC
+verification are unchanged.
 
 ## 0.9.0 — 2026-11-18
 
@@ -43,9 +49,8 @@ and generic HMAC verification are unchanged.
 - Shared Cloud/library binary signature vectors and malformed-header,
   tampering, clock-boundary, rotation and duplicate-identity tests.
 
-Release preparation only: requires owner-approved v0.9.0 tag/publication.
-Cloud implementation/deployment and endpoint configuration remain separate;
-published 0.8.1 does not expose this API.
+Published on 2026-11-18. Cloud implementation, deployment and endpoint
+configuration remain separate; 0.8.1 does not expose this API.
 
 ## 0.8.1 — 2026-11-18
 
