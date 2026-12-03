@@ -7,9 +7,8 @@ Lemon Squeezy, and generic HMAC webhooks. Coordinate duplicate deliveries with a
 in-memory, Redis, or PostgreSQL store. The library does not depend on a web framework.
 Pass the original request bytes to every verifier.
 
-Standard Webhooks, Paddle Billing, and Lemon Squeezy verification is prepared for
-0.10.0 and documented below. Published 0.9.0 does not export these verifiers.
-The [changelog](CHANGELOG.md) records that release preparation.
+Standard Webhooks, Paddle Billing, and Lemon Squeezy verification is available
+in version 0.10.0 and later. See the [changelog](CHANGELOG.md) for release details.
 
 For managed delivery, retries, and event inspection, see
 [Webhook Safe Cloud](https://www.webhook-safe.com). This package does not start that service.
@@ -1035,11 +1034,11 @@ ingestion, forwarding, retries, and event inspection, see the separate
 
 ## Cloud delivery verification
 
-`verifyCloudSignature` is prepared for 0.9.0. It is not exported by published
-0.8.1. Cloud delivery signing also requires its own approved rollout and
-per-endpoint setup. Do not assume current hosted deliveries have these headers.
+`verifyCloudSignature` is available in version 0.9.0 and later. Cloud delivery
+signing requires separate per-endpoint configuration. Do not assume unsigned
+hosted deliveries have these headers.
 
-After rollout, configure a separate random delivery signing key of at least 32
+For signed deliveries, configure a separate random delivery signing key of at least 32
 bytes in the receiver and in the Cloud endpoint. Do not reuse the provider
 signing key. The helper throws `WebhookSignatureError` for an invalid signature,
 timestamp, or identity, and returns void on success. Configuration errors throw
