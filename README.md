@@ -16,6 +16,8 @@ verification and Discord HTTP signature verification require version 0.11.0 or l
 For managed delivery, retries, and event inspection, see
 [Webhook Safe Cloud](https://www.webhook-safe.com). This package does not start that service.
 
+**[Complete library documentation on GitHub](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs)** — organized by provider, framework, and API. The full reference remains below during the documentation transition.
+
 ## Contents
 
 - [Quick start](#quick-start)

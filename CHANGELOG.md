@@ -11,6 +11,9 @@
   Fastify is used only for development tests; no new runtime dependency.
 - Add a tested Node.js Hono 4 integration example with bounded stream reading,
   raw signature verification and retry deduplication. Hono is dev-only.
+- Organize the complete library reference into linked provider, framework, API,
+  and reliability guides in `docs/`, retaining the full README until the
+  corresponding website documentation is live and verified.
 
 ## 0.11.0 — 2026-12-03
 

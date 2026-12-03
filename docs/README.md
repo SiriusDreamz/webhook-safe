@@ -1,0 +1,18 @@
+# Webhook Safe library documentation
+
+Complete reference for the Node.js and TypeScript npm library. Install with `npm install webhook-safe`. Version requirements are indicated in the relevant guides. The hosted Cloud service is separate; library support does not imply support in Cloud.
+
+- [Quick start](quickstart.md)
+- [Framework integrations](frameworks/README.md)
+- [Provider verification](providers/README.md)
+- [Idempotency and stores](idempotency.md)
+- [Signing-secret rotation](signing-secret-rotation.md)
+- [API reference](api.md)
+- [Security](security.md)
+- [Cloud delivery verification](cloud-delivery-verification.md)
+- [Library or hosted service](library-or-hosted-service.md)
+- [Roadmap](roadmap.md)
+- [Changelog](../CHANGELOG.md)
+- [Examples](../examples)
+
+These repository pages are the canonical content for the future website documentation. The full npm README remains available during the transition.
