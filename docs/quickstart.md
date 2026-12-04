@@ -5,7 +5,7 @@
 Install the package, read the body once as bytes, verify the signature, then pass
 the verified event to `handleWebhook`.
 
-Express, Next.js, Fastify and Hono are application frameworks. They are not runtime dependencies of
+Express, Next.js, Fastify, Hono and NestJS are application frameworks. They are not runtime dependencies of
 `webhook-safe`. The framework integration guides show how to obtain the raw body in each one.
 
 ## Install

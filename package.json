@@ -1,6 +1,6 @@
 {
   "name": "webhook-safe",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "Webhook signature verification and idempotent processing for Node.js and TypeScript; Stripe, GitHub, Shopify, Slack, Standard Webhooks, Paddle, Lemon Squeezy, Linear, Discord, Redis and PostgreSQL",
   "license": "MIT",
   "repository": {
@@ -62,12 +62,19 @@
     "duplicate-events"
   ],
   "devDependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "@types/express": "5.0.6",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
+    "express": "5.3.0",
     "fastify": "5.12.8",
     "hono": "4.13.23",
     "pg": "^8.23.1",
     "redis": "^6.3.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
     "vitest": "^3.0.0"
