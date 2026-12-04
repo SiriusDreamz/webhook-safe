@@ -6,6 +6,8 @@
 
 ### Documentation
 
+- Test Node.js 22, 24 and 26 LTS in CI, including isolated Redis/PostgreSQL
+  integrations, build and package checks. Document the compatibility matrix.
 - Add a tested NestJS 11 Express receiver example with bounded raw-body
   parsing, verification before JSON decoding, and retry deduplication.
   Framework dependencies are development-only; no runtime API changes.

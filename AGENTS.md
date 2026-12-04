@@ -13,6 +13,10 @@ or change production configuration without owner authorization.
 
 ## Release preparation
 
+CI must cover Node.js 22, 24 and 26 LTS with isolated Redis and PostgreSQL
+services on each version. Keep the matrix aligned with supported LTS releases;
+check dependency engine requirements before adding or dropping a line.
+
 The owner expects agents to handle release versioning rather than delegate it back.
 For publishable package changes, including npm-facing README or metadata updates,
 prepare an appropriate SemVer bump in package.json and both root version fields in

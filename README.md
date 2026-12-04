@@ -11,6 +11,9 @@ dependencies for signature verification.
 [npm package](https://www.npmjs.com/package/webhook-safe) ·
 [Changelog](https://github.com/SiriusDreamz/webhook-safe/blob/master/CHANGELOG.md)
 
+Compatibility: CI covers Node.js 22, 24 and 26 LTS, including the Redis and
+PostgreSQL store integration tests. Use a current patch release of your LTS line.
+
 ## Quick start
 
 ### Install
