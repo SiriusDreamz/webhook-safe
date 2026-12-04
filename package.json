@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/SiriusDreamz/webhook-safe/issues"
   },
-  "homepage": "https://github.com/SiriusDreamz/webhook-safe#readme",
+  "homepage": "https://www.webhook-safe.com/docs/library",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

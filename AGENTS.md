@@ -27,9 +27,9 @@ owner authorization. Do not claim publication from a merged version bump alone.
 ## Documentation architecture
 
 Maintain the complete library guides under `docs/` in the same PR as API,
-provider, framework, security or behavior changes. During the transition, keep
-matching README sections synchronized. The README must prominently link the
-complete GitHub docs. Do not remove full README reference content until the
-corresponding public website documentation is deployed and verified; keep the
-repository docs as an independent fallback. Library and hosted Cloud support
-must be distinguished, and version requirements must be explicit.
+provider, framework, security or behavior changes. The public website reference
+is live at https://www.webhook-safe.com/docs/library; keep it synchronized from
+reviewed library commits through the Cloud documentation snapshot process.
+Keep the npm README concise with a working quick start, stable section links,
+and prominent links to the website and independent GitHub docs. Library and
+hosted Cloud support must be distinguished, and version requirements explicit.

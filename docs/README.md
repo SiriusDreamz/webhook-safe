@@ -15,4 +15,4 @@ Complete reference for the Node.js and TypeScript npm library. Install with `npm
 - [Changelog](../CHANGELOG.md)
 - [Examples](../examples)
 
-These repository pages are the canonical content for the future website documentation. The full npm README remains available during the transition.
+These repository pages are the canonical source for the [public library documentation](https://www.webhook-safe.com/docs/library) and remain available as an independent GitHub reference.
