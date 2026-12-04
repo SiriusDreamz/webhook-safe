@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.11.2 — 2026-12-04
+
+### Documentation
+
+- Add a tested NestJS 11 Express receiver example with bounded raw-body
+  parsing, verification before JSON decoding, and retry deduplication.
+  Framework dependencies are development-only; no runtime API changes.
+
 ## 0.11.1 — 2026-12-03
 
 ### Documentation

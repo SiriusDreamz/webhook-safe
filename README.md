@@ -65,6 +65,10 @@ See the [quick start](https://www.webhook-safe.com/docs/library/quickstart).
 
 [Hono 4 receiver guide](https://www.webhook-safe.com/docs/library/frameworks/hono)
 
+### NestJS
+
+[NestJS Express receiver guide](https://github.com/SiriusDreamz/webhook-safe/blob/master/docs/frameworks/nestjs.md)
+
 ## Providers
 
 See the [complete provider reference](https://www.webhook-safe.com/docs/library/providers)
