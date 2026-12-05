@@ -7,6 +7,7 @@ the original signed request bytes. Framework-independent, with no runtime
 dependencies for signature verification.
 
 **[Complete library documentation →](https://www.webhook-safe.com/docs/library)** ·
+[简体中文](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/zh-CN) ·
 [GitHub documentation](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs) ·
 [npm package](https://www.npmjs.com/package/webhook-safe) ·
 [Changelog](https://github.com/SiriusDreamz/webhook-safe/blob/master/CHANGELOG.md)
@@ -70,7 +71,7 @@ See the [quick start](https://www.webhook-safe.com/docs/library/quickstart).
 
 ### NestJS
 
-[NestJS Express receiver guide](https://github.com/SiriusDreamz/webhook-safe/blob/master/docs/frameworks/nestjs.md)
+[NestJS Express receiver guide](https://www.webhook-safe.com/docs/library/frameworks/nestjs)
 
 ## Providers
 

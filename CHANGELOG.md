@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-## 0.11.2 — 2026-12-04
+## 0.11.2 — 2026-12-05
 
 ### Documentation
 
+- Add a Simplified Chinese starter documentation set, covering installation, providers, frameworks, security and idempotency with English reference links and unchanged code examples. Link it from the npm README; use the live NestJS guide URL.
 - Test Node.js 22, 24 and 26 LTS in CI, including isolated Redis/PostgreSQL
   integrations, build and package checks. Document the compatibility matrix.
 - Add a tested NestJS 11 Express receiver example with bounded raw-body

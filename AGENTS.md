@@ -37,3 +37,5 @@ reviewed library commits through the Cloud documentation snapshot process.
 Keep the npm README concise with a working quick start, stable section links,
 and prominent links to the website and independent GitHub docs. Library and
 hosted Cloud support must be distinguished, and version requirements explicit.
+
+Maintain `docs/zh-CN/` as Simplified Chinese starter guides. Preserve code and API identifiers, link to the canonical English reference for full details, and update translations when affected behavior changes. Do not treat translated files as English routes in the website snapshot.
