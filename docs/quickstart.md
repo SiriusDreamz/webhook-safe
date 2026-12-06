@@ -27,6 +27,44 @@ npm install pg
 `redis` and `pg` are optional peer dependencies, used only by `RedisStore` and
 `PostgresStore`.
 
+## Try it locally in two minutes
+
+Create `demo.mjs` in a folder where you have installed `webhook-safe`.
+This example uses a synthetic event and a local-only signing secret; no
+provider account, server, database, or external requests are needed.
+
+```js
+import { createHmac } from "node:crypto";
+import { handleWebhook, MemoryStore, verifyHmacSignature } from "webhook-safe";
+
+const secret = "local-demo-secret";
+const rawBody = Buffer.from(JSON.stringify({ id: "demo-1", type: "demo.created" }));
+const signature = createHmac("sha256", secret).update(rawBody).digest("hex");
+verifyHmacSignature(rawBody, signature, secret);
+const event = JSON.parse(rawBody.toString("utf8"));
+
+const options = {
+  store: new MemoryStore(),
+  getKey: (value) => value.id,
+  handler: async (value) => console.log("Handling:", value.type),
+};
+
+console.log(await handleWebhook(event, options));
+console.log(await handleWebhook(event, options));
+```
+
+Run `node demo.mjs`. Expect this output:
+
+```text
+Handling: demo.created
+processed
+duplicate
+```
+
+Real providers generate the signature. Never use the demo secret in production.
+Use the [provider](providers/README.md) and [framework](frameworks/README.md)
+guides to connect your application, and use a shared store for multiple instances.
+
 A bad signature or timestamp throws `WebhookSignatureError`.
 `verifyStripeSignature` is the exception: it returns `false` for a bad signature.
 Invalid configuration, such as an empty secret or a negative tolerance, throws

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Documentation
+
+- Add a runnable local first-use example to the English and Simplified Chinese
+  quick starts, showing successful processing and duplicate detection without a
+  provider account or external service. Fix the repository's basic example.
+
 ## 0.11.2 — 2026-12-05
 
 ### Documentation

@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import {
   handleWebhook,
   MemoryStore,
@@ -14,20 +15,22 @@ const payload = JSON.stringify({
   },
 });
 
-const signature = "your-hmac-signature";
-const secret = "your-webhook-secret";
+// Local fixture only: a real provider supplies the signature and its secret.
+const secret = "local-demo-secret";
+const signature = createHmac("sha256", secret).update(payload).digest("hex");
 
 // Throws WebhookSignatureError if the signature is invalid.
 verifyHmacSignature(payload, signature, secret);
 
 const event = JSON.parse(payload);
 
-const result = await handleWebhook(event, {
+const options = {
   store,
-  getKey: (event) => event.id,
-  handler: async (event) => {
+  getKey: (value: typeof event) => value.id,
+  handler: async (event: typeof event) => {
     console.log("Processing event:", event);
   },
-});
+};
 
-console.log(result);
+console.log(await handleWebhook(event, options)); // processed
+console.log(await handleWebhook(event, options)); // duplicate
