@@ -22,6 +22,40 @@ npm install pg
 
 `redis` 和 `pg` 是可选的 peer dependencies，仅供对应存储使用。
 
+## 两分钟本地体验
+
+在已安装 `webhook-safe` 的目录中创建 `demo.mjs`。示例使用本地模拟事件和演示密钥，不需要提供方账户、服务器、数据库或外部请求。
+
+```js
+import { createHmac } from "node:crypto";
+import { handleWebhook, MemoryStore, verifyHmacSignature } from "webhook-safe";
+
+const secret = "local-demo-secret";
+const rawBody = Buffer.from(JSON.stringify({ id: "demo-1", type: "demo.created" }));
+const signature = createHmac("sha256", secret).update(rawBody).digest("hex");
+verifyHmacSignature(rawBody, signature, secret);
+const event = JSON.parse(rawBody.toString("utf8"));
+
+const options = {
+  store: new MemoryStore(),
+  getKey: (value) => value.id,
+  handler: async (value) => console.log("Handling:", value.type),
+};
+
+console.log(await handleWebhook(event, options));
+console.log(await handleWebhook(event, options));
+```
+
+运行 `node demo.mjs`，预期输出如下：
+
+```text
+Handling: demo.created
+processed
+duplicate
+```
+
+真实提供方会生成签名，请勿在生产环境使用演示密钥。接入应用时请参考[提供方集成](providers.md)和[框架集成](frameworks.md)，多实例应使用共享存储。
+
 签名或时间戳无效时，验证函数通常抛出 `WebhookSignatureError`；`verifyStripeSignature` 则返回 `false`。无效配置会抛出 `Error`；解析辅助函数会在签名、JSON 或事件外层结构不合法时抛出 `Error`。
 
 ## Node.js
