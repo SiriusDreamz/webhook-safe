@@ -2,8 +2,12 @@
 
 ## Unreleased
 
+## 0.11.3 — 2026-12-07
+
 ### Documentation
 
+- Label the Simplified Chinese documentation link in the npm README in both
+  Chinese and English for easier recognition.
 - Add a runnable local first-use example to the English and Simplified Chinese
   quick starts, showing successful processing and duplicate detection without a
   provider account or external service. Fix the repository's basic example.
