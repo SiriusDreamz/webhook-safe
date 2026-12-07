@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.4 — 2026-12-07
+
+### Documentation
+
+- Move translated documentation links into a dedicated Documentation languages
+  section, keeping the introductory navigation focused on the library.
+
 ## 0.11.3 — 2026-12-07
 
 ### Documentation
