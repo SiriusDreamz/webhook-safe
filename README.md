@@ -7,7 +7,6 @@ the original signed request bytes. Framework-independent, with no runtime
 dependencies for signature verification.
 
 **[Complete library documentation →](https://www.webhook-safe.com/docs/library)** ·
-[简体中文 (Chinese)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/zh-CN) ·
 [GitHub documentation](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs) ·
 [npm package](https://www.npmjs.com/package/webhook-safe) ·
 [Changelog](https://github.com/SiriusDreamz/webhook-safe/blob/master/CHANGELOG.md)
@@ -187,6 +186,11 @@ Cloud's supported providers and APIs are independent of this library.
 
 [Library roadmap](https://www.webhook-safe.com/docs/library/roadmap) ·
 [Issues and feedback](https://github.com/SiriusDreamz/webhook-safe/issues)
+
+## Documentation languages
+
+- [English (complete reference)](https://www.webhook-safe.com/docs/library)
+- [Simplified Chinese (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/zh-CN)
 
 ## License
 
