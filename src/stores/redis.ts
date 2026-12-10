@@ -1,4 +1,3 @@
-import type { RedisClientType } from "redis";
 import { createClaimToken } from "../claim.js";
 import { WebhookError } from "../errors.js";
 import { validateCompletedTtlMs, validateLeaseMs } from "../lease.js";
@@ -9,6 +8,12 @@ import type {
 } from "../idempotency.js";
 
 const DEFAULT_COMPLETED_TTL_MS = 24 * 60 * 60 * 1000;
+
+interface RedisClient {
+  get(key: string): Promise<string | null>;
+  set(key: string, value: string, options: { NX: true; PX: number }): Promise<string | null>;
+  eval(script: string, options: { keys: string[]; arguments: string[] }): Promise<unknown>;
+}
 
 const RELEASE_SCRIPT = `
 if redis.call("GET", KEYS[1]) == ARGV[1] then
@@ -34,7 +39,7 @@ return 0
 
 export class RedisStore implements IdempotencyStore {
   constructor(
-    private readonly client: RedisClientType,
+    private readonly client: RedisClient,
     private readonly prefix = "webhook-safe:",
     private readonly completedTtlMs = DEFAULT_COMPLETED_TTL_MS,
   ) {

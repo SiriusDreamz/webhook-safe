@@ -1,5 +1,3 @@
-import type { Pool, PoolClient } from "pg";
-
 import { createClaimToken } from "../claim.js";
 import { WebhookError } from "../errors.js";
 import { validateCompletedTtlMs, validateLeaseMs } from "../lease.js";
@@ -22,7 +20,12 @@ CREATE TABLE IF NOT EXISTS webhook_safe_events (
 );
 `;
 
-type PostgresClient = Pick<Pool | PoolClient, "query">;
+interface PostgresClient {
+  query<Row extends object>(
+    text: string,
+    values: (string | number)[],
+  ): Promise<{ rows: Row[]; rowCount: number | null }>;
+}
 
 interface PostgresEventRow {
   status: EventStatus;

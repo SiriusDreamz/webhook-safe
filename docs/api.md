@@ -137,9 +137,7 @@ section. `ParseStripeWebhookOptions` has the same fields as
 `ParseSlackWebhookOptions` is `SlackSignatureOptions`.
 
 ```ts
-import type { Pool, PoolClient } from "pg";
-import type { RedisClientType } from "redis";
-import type { IdempotencyStore } from "webhook-safe";
+import type { IdempotencyStore, PostgresStore, RedisStore } from "webhook-safe";
 
 interface SlackSignatureOptions {
   secret: string;
@@ -161,19 +159,21 @@ interface CloudSignatureOptions {
 type MemoryStoreConstructor = new () => IdempotencyStore;
 
 type RedisStoreConstructor = new (
-  client: RedisClientType,
+  client: ConstructorParameters<typeof RedisStore>[0],
   prefix?: string,
   completedTtlMs?: number,
 ) => IdempotencyStore;
 
 type PostgresStoreConstructor = new (
-  client: Pick<Pool | PoolClient, "query">,
+  client: ConstructorParameters<typeof PostgresStore>[0],
   completedTtlMs?: number,
 ) => IdempotencyStore;
 ```
 
-`RedisClientType` comes from the `redis` package. `Pool` and `PoolClient` come
-from `pg`. `POSTGRES_STORE_SCHEMA` is the exported SQL string.
+`RedisStore` accepts a `redis` client using `get`, `set`, and `eval`.
+`PostgresStore` accepts a `pg` `Pool` or `PoolClient` using `query`.
+The package declarations resolve without either client library installed.
+`POSTGRES_STORE_SCHEMA` is the exported SQL string.
 `WebhookError` and `WebhookSignatureError` are exported classes.
 `WebhookSignatureError` extends `WebhookError`. Its default message is
 `"Invalid webhook signature"`.
