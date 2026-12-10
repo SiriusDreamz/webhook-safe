@@ -2,11 +2,11 @@
 
 [Documentation home](README.md) · [API reference](api.md)
 
-This guide describes the planned upgrade from v0.11.5. Use the install command after v1.0.0 is published.
+This guide covers the upgrade from v0.11.5. Run the install command once npm lists v1.0.0.
 
 ## Check your project
 
-- Use the latest patch of Node.js 22, 24 or 26. The CI matrix tests these three versions, including Redis and PostgreSQL integrations.
+- The package requires Node.js 22 or later. Use the latest patch of Node.js 22, 24 or 26, the lines covered by CI, including Redis and PostgreSQL integrations.
 - Import the library from the package root with ESM `import`. In a TypeScript Node.js project, use ESM source files (for example, `.mts` or `.ts` in a package with `"type": "module"`) and NodeNext module resolution. The package exports ESM and TypeScript declarations.
 - Keep the client dependency for the store your application uses. `RedisStore` uses `redis`. `PostgresStore` uses `pg`, with `@types/pg` in TypeScript projects. `MemoryStore` runs without either database client.
 
