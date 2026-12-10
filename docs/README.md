@@ -5,6 +5,7 @@
 Complete reference for the Node.js and TypeScript npm library. Install with `npm install webhook-safe`. Version requirements are indicated in the relevant guides. The hosted Cloud service is separate; library support does not imply support in Cloud.
 
 - [Quick start](quickstart.md)
+- [Upgrade to 1.0](upgrade-to-1.md)
 - [Framework integrations](frameworks/README.md)
 - [Provider verification](providers/README.md)
 - [Idempotency and stores](idempotency.md)

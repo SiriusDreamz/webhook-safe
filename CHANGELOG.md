@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Documentation
+
+- Document the 1.0 Node.js and ESM support policy and the upgrade from v0.11.5.
+
 ## 0.11.6 — 2026-12-10
 
 ### Fixed
