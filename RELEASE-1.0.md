@@ -4,7 +4,7 @@ This audit uses v0.11.5 as the compatibility baseline. The 1.x contract is the d
 
 | Area | Current behavior to review for 1.0 |
 | --- | --- |
-| Packaging | The package root has an ESM import and a TypeScript declaration entry. CI covers Node.js 22, 24 and 26. The 1.0 support policy is ESM on the latest patch of Node.js 22, 24 or 26. Review the engine metadata when preparing the release. |
+| Packaging | The package root has an ESM import and a TypeScript declaration entry. Package metadata declares Node.js 22 as the minimum. The tested lines are Node.js 22, 24 and 26. |
 | Signatures and parsers | Verifiers take the original body bytes. `verifyStripeSignature` returns `false` for an invalid signature with valid configuration. Other verifiers typically throw `WebhookSignatureError` for invalid signatures. Parsers authenticate before decoding JSON. Preserve these conventions and document provider-specific options. |
 | Idempotency | `handleWebhook` returns `processed` after completion is recorded and `duplicate` for a key already claimed or completed. Handler errors permit retries when claim cleanup succeeds. Lease loss can leave work running, so downstream effects need their own idempotency. |
 | Stores | `MemoryStore` is process-local. `RedisStore` and `PostgresStore` coordinate claims across instances. Existing isolated integration tests cover claim ownership, expiry, renewal and completion races for both stores. |

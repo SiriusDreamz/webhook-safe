@@ -11,8 +11,9 @@ dependencies for signature verification.
 [npm package](https://www.npmjs.com/package/webhook-safe) ·
 [Changelog](https://github.com/SiriusDreamz/webhook-safe/blob/master/CHANGELOG.md)
 
-Compatibility: CI covers Node.js 22, 24 and 26 LTS, including the Redis and
-PostgreSQL store integration tests. Use a current patch release of your LTS line.
+Use ESM imports on Node.js 22 or later. CI covers Node.js 22, 24 and 26, including
+the Redis and PostgreSQL integrations. Use the latest patch of a tested line.
+See the [1.0 upgrade guide](https://github.com/SiriusDreamz/webhook-safe/blob/master/docs/upgrade-to-1.md).
 
 ## Quick start
 

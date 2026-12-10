@@ -2,17 +2,24 @@
 
 ## Unreleased
 
-### Documentation
+## 1.0.0 — 2026-12-10
 
-- Document the 1.0 Node.js and ESM support policy and the upgrade from v0.11.5.
+### Stable API
 
-## 0.11.6 — 2026-12-10
+- Stabilize the documented package-root API for webhook verification, event
+  parsing, and idempotent processing.
+- Declare Node.js 22 as the minimum for the ESM package. CI covers Node.js 22,
+  24 and 26.
 
 ### Fixed
 
 - Allow strict TypeScript consumers to import the package without installing
   the optional Redis and PostgreSQL clients. The store constructors still accept
   their respective driver clients.
+
+### Documentation
+
+- Add the [upgrade guide from v0.11.5](docs/upgrade-to-1.md).
 
 ## 0.11.5 — 2026-12-10
 
