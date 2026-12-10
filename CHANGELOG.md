@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.5 — 2026-12-10
+
+### Documentation
+
+- Add Spanish and German starter guides and link them from the documentation index
+  and the npm README’s Documentation languages section.
+
 ## 0.11.4 — 2026-12-07
 
 ### Documentation
