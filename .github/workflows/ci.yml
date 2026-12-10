@@ -67,5 +67,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Verify published package shape
-        run: npm pack --dry-run
+      - name: Test release tarball in a clean project
+        run: node scripts/check-package.mjs
