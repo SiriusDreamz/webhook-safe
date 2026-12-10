@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.11.6 — 2026-12-10
+
+### Fixed
+
+- Allow strict TypeScript consumers to import the package without installing
+  the optional Redis and PostgreSQL clients. The store constructors still accept
+  their respective driver clients.
+
 ## 0.11.5 — 2026-12-10
 
 ### Documentation

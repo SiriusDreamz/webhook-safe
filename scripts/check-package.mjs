@@ -33,12 +33,29 @@ try {
     "Handling: demo.created\nprocessed\nduplicate");
   console.log("Installed tarball ran the quick start without Redis or PostgreSQL clients.");
 
-  // The current public store declarations reference these clients. Compile the
-  // supported full-store setup with strict declaration checking enabled.
   const { packages } = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
-  const typecheckDependencies = ["typescript", "@types/node", "pg", "@types/pg", "redis"];
-  npm("install", ...installFlags,
-    ...typecheckDependencies.map(name => `${name}@${packages[`node_modules/${name}`].version}`));
+  const pinned = (...names) => names.map(name => `${name}@${packages[`node_modules/${name}`].version}`);
+  const typecheck = file => runNode(join(consumer, "node_modules/typescript/bin/tsc"), "--noEmit", "--strict",
+    "--target", "ES2022", "--module", "NodeNext", file);
+
+  npm("install", ...installFlags, "--omit=optional", ...pinned("typescript", "@types/node"));
+  for (const peer of ["pg", "redis"]) {
+    assert.ok(!existsSync(join(consumer, "node_modules", peer)), `Unexpected optional peer ${peer}`);
+  }
+  writeFileSync(join(consumer, "memory.mts"), `
+import { handleWebhook, MemoryStore } from "webhook-safe";
+
+const result: Promise<"processed" | "duplicate"> = handleWebhook({ id: "demo" }, {
+  store: new MemoryStore(),
+  getKey: event => event.id,
+  handler: async () => {},
+});
+void result;
+`);
+  typecheck("memory.mts");
+  console.log("Installed tarball typechecked in a strict NodeNext consumer without store clients.");
+
+  npm("install", ...installFlags, ...pinned("pg", "@types/pg", "redis"));
   writeFileSync(join(consumer, "consumer.mts"), `
 import { Pool } from "pg";
 import { createClient } from "redis";
@@ -56,8 +73,7 @@ const result: Promise<"processed" | "duplicate"> = handleWebhook({ id: "demo" },
 });
 void result;
 `);
-  runNode(join(consumer, "node_modules/typescript/bin/tsc"), "--noEmit", "--strict",
-    "--target", "ES2022", "--module", "NodeNext", "consumer.mts");
+  typecheck("consumer.mts");
   console.log("Installed tarball typechecked in a strict NodeNext consumer with both store clients.");
 } finally {
   rmSync(consumer, { recursive: true, force: true });

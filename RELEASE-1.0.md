@@ -8,12 +8,12 @@ This audit uses v0.11.5 as the compatibility baseline. The proposed 1.x contract
 | Signatures and parsers | Verifiers take the original body bytes. `verifyStripeSignature` returns `false` for an invalid signature with valid configuration. Other verifiers typically throw `WebhookSignatureError` for invalid signatures. Parsers authenticate before decoding JSON. Preserve these conventions and document provider-specific options. |
 | Idempotency | `handleWebhook` returns `processed` after completion is recorded and `duplicate` for a key already claimed or completed. Handler errors permit retries when claim cleanup succeeds. Lease loss can leave work running, so downstream effects need their own idempotency. |
 | Stores | `MemoryStore` is process-local. `RedisStore` and `PostgresStore` coordinate claims across instances. Existing isolated integration tests cover claim ownership, expiry, renewal and completion races for both stores. |
-| TypeScript and optional peers | The JavaScript quick start runs without either database client. The root declaration graph references `redis` and `pg` through the public store constructors. Strict TypeScript consumers using only `MemoryStore` need those declarations today. |
+| TypeScript and optional peers | In v0.11.5 the JavaScript quick start runs without either database client, but the root declaration graph references both client packages. The fix uses the constructors' required client methods as types and checks the packed declarations with and without both peers. |
 
 ## Release gates
 
-- [ ] Resolve the optional-peer declaration issue and make strict type checking pass in a fresh `MemoryStore` consumer with only the package and Node.js types. Keep real Redis and PostgreSQL constructor calls type-safe.
+- [ ] Confirm the optional-peer fix on release CI. Strict type checking must pass with just the package and Node.js types, and with real Redis and PostgreSQL clients.
 - [ ] Review the supported Node.js and ESM policy and align the compatibility documentation and package metadata where needed.
-- [ ] Run the tarball check and existing CI matrix on the release commit. The tarball check runs the documented demo with only the library installed, then compiles a strict TypeScript consumer with both database clients.
+- [ ] Run the tarball check and existing CI matrix on the release commit. The tarball check runs the documented demo with only the library installed, then compiles strict TypeScript consumers with and without the database clients.
 - [ ] Write the v0.11.5 upgrade guide and update affected reference and starter guides.
 - [ ] After approval, publish `1.0.0` directly, verify the default npm install, and synchronize the public documentation snapshot.
