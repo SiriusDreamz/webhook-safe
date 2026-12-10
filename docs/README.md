@@ -1,6 +1,6 @@
 # Webhook Safe library documentation
 
-[简体中文入门指南](zh-CN/README.md)
+[简体中文入门指南](zh-CN/README.md) · [Guías en español](es-ES/README.md) · [Deutsche Leitfäden](de-DE/README.md)
 
 Complete reference for the Node.js and TypeScript npm library. Install with `npm install webhook-safe`. Version requirements are indicated in the relevant guides. The hosted Cloud service is separate; library support does not imply support in Cloud.
 

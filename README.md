@@ -190,6 +190,8 @@ Cloud's supported providers and APIs are independent of this library.
 ## Documentation languages
 
 - [English (complete reference)](https://www.webhook-safe.com/docs/library)
+- [Spanish (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/es-ES)
+- [German (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/de-DE)
 - [Simplified Chinese (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/zh-CN)
 
 ## License
