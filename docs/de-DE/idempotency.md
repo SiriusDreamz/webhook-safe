@@ -1,5 +1,7 @@
 # Idempotenz und Speicher
 
+Ab Version 1.1.0 unterscheidet `handleWebhookWithOutcome` zwischen einem hier verarbeiteten Ereignis (`processed`), einem bereits abgeschlossenen Ereignis (`already_processed`) und einem nötigen Wiederholungsversuch (`retry`). Richte die Antwort bei `retry` nach den Zustellregeln des Anbieters. Siehe die [englische Referenz](../idempotency.md#distinguish-completed-events-from-retries).
+
 [Deutsche Leitfäden](README.md) · [Vollständige englische Referenz](../idempotency.md)
 
 Rufe nach der Signaturprüfung `handleWebhook` mit einem stabilen Schlüssel für das Ereignis auf. Sobald der Handler fertig ist und der Speicher den Abschluss vermerkt hat, liefert die Funktion `"processed"`. Ist ein Schlüssel bereits reserviert oder abgeschlossen, liefert sie `"duplicate"`. Wirft der Handler einen Fehler, versucht die Bibliothek, die Reservierung für einen späteren Zustellversuch freizugeben.

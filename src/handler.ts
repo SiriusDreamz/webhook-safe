@@ -8,13 +8,36 @@ export interface WebhookHandlerOptions<T> {
   leaseMs?: number;
 }
 
+export type WebhookProcessingOutcome = "processed" | "already_processed" | "retry";
+
 const DEFAULT_LEASE_MS = 5 * 60 * 1000;
 
 export async function handleWebhook<T>(
   event: T,
   options: WebhookHandlerOptions<T>,
 ): Promise<"processed" | "duplicate"> {
+  return processWebhook(event, options, options.getKey(event));
+}
+
+/**
+ * Report whether durable completion was observed after a declined claim.
+ * A live claim or an absent record should be retried by the caller.
+ */
+export async function handleWebhookWithOutcome<T>(
+  event: T,
+  options: WebhookHandlerOptions<T>,
+): Promise<WebhookProcessingOutcome> {
   const key = options.getKey(event);
+  const result = await processWebhook(event, options, key);
+  if (result === "processed") return result;
+  return await options.store.get(key) === "completed" ? "already_processed" : "retry";
+}
+
+async function processWebhook<T>(
+  event: T,
+  options: WebhookHandlerOptions<T>,
+  key: string,
+): Promise<"processed" | "duplicate"> {
   const leaseMs = options.leaseMs ?? DEFAULT_LEASE_MS;
 
   validateLeaseMs(leaseMs);

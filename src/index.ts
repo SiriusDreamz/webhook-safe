@@ -4,11 +4,11 @@ export type {
   IdempotencyStore,
 } from "./idempotency.js";
 
-export { handleWebhook } from "./handler.js";
+export { handleWebhook, handleWebhookWithOutcome } from "./handler.js";
 export { verifyCloudSignature } from "./cloud.js";
 export type { CloudSignatureOptions } from "./cloud.js";
 
-export type { WebhookHandlerOptions } from "./handler.js";
+export type { WebhookHandlerOptions, WebhookProcessingOutcome } from "./handler.js";
 
 export { MemoryStore } from "./stores/memory.js";
 

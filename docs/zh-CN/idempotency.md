@@ -1,5 +1,7 @@
 # 幂等处理与存储
 
+从 1.1.0 起，`handleWebhookWithOutcome` 区分本次已处理（`processed`）、先前已完成（`already_processed`）以及需要重试（`retry`）。收到 `retry` 时，请根据发送方的重投策略响应。参数与 `handleWebhook` 相同。详见[英文参考](../idempotency.md#distinguish-completed-events-from-retries)。
+
 [中文文档首页](README.md) · [完整英文参考](../idempotency.md)
 
 `handleWebhook` 获取事件处理权，运行处理函数，并记录完成状态。它返回 `"processed"` 或 `"duplicate"`。处理函数抛出错误时会释放处理权，允许后续投递重试；若释放失败，处理权可能持续到租约到期。

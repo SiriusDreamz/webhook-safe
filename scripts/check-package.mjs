@@ -31,6 +31,9 @@ try {
   writeFileSync(join(consumer, "demo.mjs"), demo);
   assert.equal(runNode("demo.mjs").trim().replaceAll("\r\n", "\n"),
     "Handling: demo.created\nprocessed\nduplicate");
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const readmeDemo = /^### Node\.js\r?\n[\s\S]*?^```js\r?\n([\s\S]*?)^```/m.exec(readme)?.[1];
+  assert.equal(readmeDemo, demo, "The npm README and quick-start demos must match");
   console.log("Installed tarball ran the quick start without Redis or PostgreSQL clients.");
 
   const { packages } = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
@@ -43,7 +46,7 @@ try {
     assert.ok(!existsSync(join(consumer, "node_modules", peer)), `Unexpected optional peer ${peer}`);
   }
   writeFileSync(join(consumer, "memory.mts"), `
-import { handleWebhook, MemoryStore } from "webhook-safe";
+import { handleWebhook, handleWebhookWithOutcome, MemoryStore, type WebhookProcessingOutcome } from "webhook-safe";
 
 const result: Promise<"processed" | "duplicate"> = handleWebhook({ id: "demo" }, {
   store: new MemoryStore(),
@@ -51,6 +54,12 @@ const result: Promise<"processed" | "duplicate"> = handleWebhook({ id: "demo" },
   handler: async () => {},
 });
 void result;
+const outcome: Promise<WebhookProcessingOutcome> = handleWebhookWithOutcome({ id: "demo" }, {
+  store: new MemoryStore(),
+  getKey: event => event.id,
+  handler: async () => {},
+});
+void outcome;
 `);
   typecheck("memory.mts");
   console.log("Installed tarball typechecked in a strict NodeNext consumer without store clients.");

@@ -1,5 +1,7 @@
 # Idempotencia y almacenamiento
 
+Desde la versión 1.1.0, `handleWebhookWithOutcome` distingue entre un evento procesado por esta llamada (`processed`), un evento ya completado (`already_processed`) y un evento que debe volver a intentarse (`retry`). Para `retry`, sigue la política de reintentos del proveedor. Consulta la [referencia en inglés](../idempotency.md#distinguish-completed-events-from-retries).
+
 [Guías en español](README.md) · [Referencia completa en inglés](../idempotency.md)
 
 Tras verificar la firma, llama a `handleWebhook` con una clave estable para el evento. Devuelve `"processed"` después de que el manejador termine y el almacén registre el resultado. Si la clave ya está en proceso o completada, devuelve `"duplicate"`. Si el manejador lanza un error, la biblioteca intenta liberar la reserva para permitir otro intento.

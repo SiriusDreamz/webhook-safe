@@ -1,5 +1,7 @@
 # Stripe
 
+[Receive Stripe events with an Express and PostgreSQL inbox](../stripe-postgres-inbox.md).
+
 [Documentation home](../README.md)
 
 `verifyStripeSignature` checks the `Stripe-Signature` header and returns a

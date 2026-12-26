@@ -28,12 +28,18 @@ import type {
   StripeWebhookEvent,
   WebhookEvent,
   WebhookHandlerOptions,
+  WebhookProcessingOutcome,
 } from "webhook-safe";
 
 declare function handleWebhook<T>(
   event: T,
   options: WebhookHandlerOptions<T>,
 ): Promise<"processed" | "duplicate">;
+
+declare function handleWebhookWithOutcome<T>(
+  event: T,
+  options: WebhookHandlerOptions<T>,
+): Promise<WebhookProcessingOutcome>; // "processed" | "already_processed" | "retry"
 
 declare function verifyHmacSignature(
   payload: string | Buffer,
