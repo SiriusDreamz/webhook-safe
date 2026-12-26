@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-26
+
+- Add `handleWebhookWithOutcome` to distinguish completed work from a delivery
+  that should retry. Existing `handleWebhook` return values are preserved.
+- Add a runnable npm README demo and link to the live translated starter guides.
+- Add a tested Stripe and Express receiver that acknowledges events after a
+  durable, deduplicated PostgreSQL inbox insert.
+
 ## 1.0.0 — 2026-12-10
 
 ### Stable API

@@ -25,33 +25,42 @@ npm install webhook-safe
 
 ### Node.js
 
-```ts
+Create `demo.mjs` in a folder where you have installed `webhook-safe`.
+This example uses a synthetic event and a local-only signing secret; no
+provider account, server, database, or external requests are needed.
+
+```js
+import { createHmac } from "node:crypto";
 import { handleWebhook, MemoryStore, verifyHmacSignature } from "webhook-safe";
 
-const store = new MemoryStore();
+const secret = "local-demo-secret";
+const rawBody = Buffer.from(JSON.stringify({ id: "demo-1", type: "demo.created" }));
+const signature = createHmac("sha256", secret).update(rawBody).digest("hex");
+verifyHmacSignature(rawBody, signature, secret);
+const event = JSON.parse(rawBody.toString("utf8"));
 
-async function receive(rawBody: Buffer, signatureHeader: string) {
-  verifyHmacSignature(rawBody, signatureHeader, process.env.WEBHOOK_SECRET!);
-  const event = JSON.parse(rawBody.toString("utf8")) as {
-    id: string;
-    type: string;
-    payload: unknown;
-  };
+const options = {
+  store: new MemoryStore(),
+  getKey: (value) => value.id,
+  handler: async (value) => console.log("Handling:", value.type),
+};
 
-  return handleWebhook(event, {
-    store,
-    getKey: (value) => value.id,
-    handler: async (value) => {
-      console.log(value.type);
-    },
-  });
-}
+console.log(await handleWebhook(event, options));
+console.log(await handleWebhook(event, options));
 ```
 
-This example uses generic HMAC and an in-memory store for local development.
-For production, validate the verified payload and use a shared store across
-instances. Preserve raw request bytes; never reserialize JSON before verification.
-See the [quick start](https://www.webhook-safe.com/docs/library/quickstart).
+Run `node demo.mjs`. Expect this output:
+
+```text
+Handling: demo.created
+processed
+duplicate
+```
+
+For a real receiver, keep the original request bytes, verify before parsing,
+and validate the event fields your application uses. Follow the [Stripe and
+PostgreSQL receiver guide](https://github.com/SiriusDreamz/webhook-safe/blob/master/docs/stripe-postgres-inbox.md)
+for a durable handoff.
 
 ### Express
 
@@ -191,9 +200,10 @@ Cloud's supported providers and APIs are independent of this library.
 ## Documentation languages
 
 - [English (complete reference)](https://www.webhook-safe.com/docs/library)
-- [Spanish (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/es-ES)
-- [German (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/de-DE)
-- [Simplified Chinese (starter guides)](https://github.com/SiriusDreamz/webhook-safe/tree/master/docs/zh-CN)
+- [Spanish (starter guides)](https://www.webhook-safe.com/es/docs/library)
+- [German (starter guides)](https://www.webhook-safe.com/de/docs/library)
+- [French (starter guides)](https://www.webhook-safe.com/fr/docs/library)
+- [Simplified Chinese (starter guides)](https://www.webhook-safe.com/zh/docs/library)
 
 ## License
 

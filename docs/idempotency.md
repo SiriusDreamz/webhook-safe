@@ -35,6 +35,23 @@ The return type is `Promise<"processed" | "duplicate">`. A new claim is
 processed once. A key that is already claimed or completed returns `"duplicate"`.
 If the handler throws, the claim is released so a later delivery can retry.
 
+## Distinguish completed events from retries
+
+From 1.1.0, use `handleWebhookWithOutcome(event, options)` when the response
+depends on whether the work finished. It accepts the same options.
+
+| Outcome | Meaning |
+| --- | --- |
+| `processed` | This call ran the handler and the store acknowledged completion. |
+| `already_processed` | The claim was declined and a subsequent store read observed completion. |
+| `retry` | The claim was declined and completion could not be confirmed. Ask the sender to retry according to its delivery policy. |
+
+The status read runs only on a declined claim. If the record disappears
+between claim and read, the result stays `retry`. Handler and store failures
+reject the promise. Keep the event key stable across retries and use a shared
+store across processes. For quick acknowledgement after durable acceptance,
+see the [PostgreSQL inbox pattern](stripe-postgres-inbox.md).
+
 ```text
 webhook received -> claim -> handler -> completed
 webhook received -> already claimed or completed -> "duplicate"
